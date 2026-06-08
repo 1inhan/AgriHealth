@@ -1,0 +1,235 @@
+{
+  "dataset": "/Users/hanlin/Downloads/AgriHealth/data",
+  "model": "hybrid",
+  "image_count": 4188,
+  "training_augmentation_level": "field",
+  "leaf_preprocess": "none",
+  "class_counts": {
+    "Blight": 1146,
+    "Common_Rust": 1306,
+    "Gray_Leaf_Spot": 574,
+    "Healthy": 1162
+  },
+  "validation_accuracy": 0.9251592356687898,
+  "test_accuracy": 0.918918918918919,
+  "class_names": [
+    "Blight",
+    "Common_Rust",
+    "Gray_Leaf_Spot",
+    "Healthy"
+  ],
+  "confusion_matrix": {
+    "Blight": {
+      "Blight": 160,
+      "Common_Rust": 1,
+      "Gray_Leaf_Spot": 8,
+      "Healthy": 3
+    },
+    "Common_Rust": {
+      "Blight": 4,
+      "Common_Rust": 182,
+      "Gray_Leaf_Spot": 5,
+      "Healthy": 5
+    },
+    "Gray_Leaf_Spot": {
+      "Blight": 21,
+      "Common_Rust": 1,
+      "Gray_Leaf_Spot": 62,
+      "Healthy": 2
+    },
+    "Healthy": {
+      "Blight": 0,
+      "Common_Rust": 1,
+      "Gray_Leaf_Spot": 0,
+      "Healthy": 174
+    }
+  },
+  "robustness": {
+    "flip_lr": {
+      "accuracy": 0.9030206677265501,
+      "class_recall": {
+        "Blight": 0.8953488372093024,
+        "Common_Rust": 0.923469387755102,
+        "Gray_Leaf_Spot": 0.686046511627907,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "rotate_90": {
+      "accuracy": 0.8473767885532592,
+      "class_recall": {
+        "Blight": 0.9127906976744186,
+        "Common_Rust": 0.9132653061224489,
+        "Gray_Leaf_Spot": 0.26744186046511625,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "rotate_180": {
+      "accuracy": 0.9157392686804452,
+      "class_recall": {
+        "Blight": 0.9418604651162791,
+        "Common_Rust": 0.9285714285714286,
+        "Gray_Leaf_Spot": 0.6744186046511628,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "rotate_270": {
+      "accuracy": 0.848966613672496,
+      "class_recall": {
+        "Blight": 0.9244186046511628,
+        "Common_Rust": 0.9132653061224489,
+        "Gray_Leaf_Spot": 0.2558139534883721,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "rotate_minus_15": {
+      "accuracy": 0.9014308426073132,
+      "class_recall": {
+        "Blight": 0.9186046511627907,
+        "Common_Rust": 0.9183673469387755,
+        "Gray_Leaf_Spot": 0.6395348837209303,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "rotate_plus_15": {
+      "accuracy": 0.9062003179650239,
+      "class_recall": {
+        "Blight": 0.9302325581395349,
+        "Common_Rust": 0.9183673469387755,
+        "Gray_Leaf_Spot": 0.6511627906976745,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "rotate_minus_30": {
+      "accuracy": 0.8871224165341812,
+      "class_recall": {
+        "Blight": 0.9011627906976745,
+        "Common_Rust": 0.9132653061224489,
+        "Gray_Leaf_Spot": 0.5813953488372093,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "rotate_plus_30": {
+      "accuracy": 0.8839427662957074,
+      "class_recall": {
+        "Blight": 0.9069767441860465,
+        "Common_Rust": 0.9132653061224489,
+        "Gray_Leaf_Spot": 0.5465116279069767,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "darker": {
+      "accuracy": 0.9220985691573926,
+      "class_recall": {
+        "Blight": 0.9244186046511628,
+        "Common_Rust": 0.923469387755102,
+        "Gray_Leaf_Spot": 0.7674418604651163,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "brighter": {
+      "accuracy": 0.9236883942766295,
+      "class_recall": {
+        "Blight": 0.9302325581395349,
+        "Common_Rust": 0.9438775510204082,
+        "Gray_Leaf_Spot": 0.7209302325581395,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "very_dark": {
+      "accuracy": 0.9157392686804452,
+      "class_recall": {
+        "Blight": 0.936046511627907,
+        "Common_Rust": 0.9132653061224489,
+        "Gray_Leaf_Spot": 0.7209302325581395,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "very_bright": {
+      "accuracy": 0.9157392686804452,
+      "class_recall": {
+        "Blight": 0.9244186046511628,
+        "Common_Rust": 0.9336734693877551,
+        "Gray_Leaf_Spot": 0.6976744186046512,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "contrast_plus": {
+      "accuracy": 0.9236883942766295,
+      "class_recall": {
+        "Blight": 0.936046511627907,
+        "Common_Rust": 0.9438775510204082,
+        "Gray_Leaf_Spot": 0.7093023255813954,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "contrast_minus": {
+      "accuracy": 0.918918918918919,
+      "class_recall": {
+        "Blight": 0.9302325581395349,
+        "Common_Rust": 0.923469387755102,
+        "Gray_Leaf_Spot": 0.7325581395348837,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "zoom_in": {
+      "accuracy": 0.9093799682034976,
+      "class_recall": {
+        "Blight": 0.9244186046511628,
+        "Common_Rust": 0.9285714285714286,
+        "Gray_Leaf_Spot": 0.6627906976744186,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "zoom_out": {
+      "accuracy": 0.9014308426073132,
+      "class_recall": {
+        "Blight": 0.9302325581395349,
+        "Common_Rust": 0.9183673469387755,
+        "Gray_Leaf_Spot": 0.6162790697674418,
+        "Healthy": 0.9942857142857143
+      }
+    },
+    "field_soil": {
+      "accuracy": 0.8537360890302067,
+      "class_recall": {
+        "Blight": 0.9302325581395349,
+        "Common_Rust": 0.9183673469387755,
+        "Gray_Leaf_Spot": 0.5116279069767442,
+        "Healthy": 0.8742857142857143
+      }
+    },
+    "field_green": {
+      "accuracy": 0.8791732909379968,
+      "class_recall": {
+        "Blight": 0.936046511627907,
+        "Common_Rust": 0.9387755102040817,
+        "Gray_Leaf_Spot": 0.4186046511627907,
+        "Healthy": 0.9828571428571429
+      }
+    },
+    "field_mixed": {
+      "accuracy": 0.863275039745628,
+      "class_recall": {
+        "Blight": 0.9534883720930233,
+        "Common_Rust": 0.9183673469387755,
+        "Gray_Leaf_Spot": 0.38372093023255816,
+        "Healthy": 0.9485714285714286
+      }
+    }
+  },
+  "hybrid": {
+    "specialist_classes": [
+      "Blight",
+      "Gray_Leaf_Spot"
+    ],
+    "threshold": 0.95,
+    "margin": 0.0,
+    "validation_tuning": {
+      "score": 1.1378517219496986,
+      "threshold": 0.95,
+      "margin": 0.0,
+      "validation_accuracy": 0.9251592356687898,
+      "validation_macro_f1": 0.9065619130325012
+    }
+  }
+}

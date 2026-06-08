@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+.matplotlib/
+
+# Dataset is large and should be published separately or via Git LFS.
+data/
+Dataset/
+*.zip
+
+# Feature caches are reproducible and very large.
+model_outputs/cache/
+
+# Trained models exceed normal GitHub file limits; use Git LFS if needed.
+*.joblib

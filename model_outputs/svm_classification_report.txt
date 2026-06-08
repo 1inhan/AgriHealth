@@ -1,0 +1,10 @@
+                precision    recall  f1-score   support
+
+        Blight     0.7949    0.7209    0.7561       172
+   Common_Rust     0.9137    0.9184    0.9160       196
+Gray_Leaf_Spot     0.5938    0.6628    0.6264        86
+       Healthy     0.9056    0.9314    0.9183       175
+
+      accuracy                         0.8331       629
+     macro avg     0.8020    0.8084    0.8042       629
+  weighted avg     0.8352    0.8331    0.8333       629
