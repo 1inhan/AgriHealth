@@ -208,6 +208,22 @@ pip install -r requirements.txt
 
 If you are using Anaconda, install the packages from `requirements.txt` in your environment.
 
+## Local UI
+
+Run the dashboard:
+
+```bash
+python3 app.py --port 8000
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8000
+```
+
+The UI reads saved metrics and charts from `model_outputs/`. Live image prediction is enabled when `model_outputs/hybrid_corn_disease_model.joblib` exists.
+
 ## Training
 
 Train the current clean/strong hybrid model:

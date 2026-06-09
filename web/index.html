@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgriHealth Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="AgriHealth navigation">
+        <a class="brand" href="#overview" aria-label="AgriHealth overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M5 19c7.5 0 12.5-5 14-14C11.5 5.2 6.1 9.2 5 19Z" />
+              <path d="M8 17c2.9-3.1 5.9-5.2 9.6-6.6" />
+            </svg>
+          </span>
+          <span>
+            <strong>AgriHealth</strong>
+            <small>Corn leaf diagnosis</small>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <a href="#overview">Overview</a>
+          <a href="#predict">Predict</a>
+          <a href="#robustness">Robustness</a>
+          <a href="#outputs">Outputs</a>
+        </nav>
+
+        <div class="artifact-status" id="artifactStatus"></div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Model workspace</p>
+            <h1>Corn Disease Detection</h1>
+          </div>
+          <button class="icon-button" id="refreshButton" type="button" title="Refresh model outputs" aria-label="Refresh model outputs">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M21 12a9 9 0 0 1-15.3 6.4" />
+              <path d="M3 12A9 9 0 0 1 18.3 5.6" />
+              <path d="M18 2v4h-4" />
+              <path d="M6 22v-4h4" />
+            </svg>
+          </button>
+        </header>
+
+        <section class="control-band" aria-label="Model controls">
+          <div>
+            <p class="section-kicker">Active model</p>
+            <div class="segmented model-tabs" id="modelTabs"></div>
+          </div>
+          <div class="run-command" id="runCommand"></div>
+        </section>
+
+        <section id="overview" class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Performance</p>
+              <h2 id="selectedModelTitle">Model overview</h2>
+            </div>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="two-column">
+            <article class="tool-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Class balance</p>
+                  <h3>Dataset composition</h3>
+                </div>
+              </div>
+              <div id="classBalance" class="bar-list"></div>
+            </article>
+
+            <article class="tool-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Hybrid tuning</p>
+                  <h3>Specialist behavior</h3>
+                </div>
+              </div>
+              <div id="hybridSummary" class="hybrid-summary"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="predict" class="content-section split-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Single image</p>
+              <h2>Leaf prediction</h2>
+            </div>
+          </div>
+
+          <div class="predict-grid">
+            <article class="predict-panel">
+              <label class="dropzone" id="dropzone" for="imageInput">
+                <input id="imageInput" type="file" accept="image/*" />
+                <span class="drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M12 16V4" />
+                    <path d="m7 9 5-5 5 5" />
+                    <path d="M20 16.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5" />
+                  </svg>
+                </span>
+                <strong id="dropzoneTitle">Drop a leaf image</strong>
+                <span id="dropzoneMeta">JPG, PNG, BMP, or WebP up to 12 MB</span>
+              </label>
+
+              <div class="preview-frame" id="previewFrame">
+                <div class="empty-preview">No image selected</div>
+              </div>
+
+              <div class="control-row">
+                <div>
+                  <p class="field-label">Orientation vote</p>
+                  <div class="segmented compact">
+                    <label>
+                      <input type="radio" name="orientation" value="right_angles" checked />
+                      <span>Right angles</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="orientation" value="original" />
+                      <span>Original</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="orientation" value="right_angles_and_flip" />
+                      <span>Flip</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="field-label">Leaf prep</p>
+                  <div class="segmented compact">
+                    <label>
+                      <input type="radio" name="leafPreprocess" value="none" checked />
+                      <span>None</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="leafPreprocess" value="crop" />
+                      <span>Crop</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="leafPreprocess" value="mask" />
+                      <span>Mask</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button class="primary-button" id="predictButton" type="button">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="m8 5 11 7-11 7V5Z" />
+                </svg>
+                Run prediction
+              </button>
+            </article>
+
+            <article class="result-panel" id="predictionResult">
+              <div class="empty-state">
+                <p class="section-kicker">Prediction</p>
+                <h3>Awaiting image</h3>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="robustness" class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Stress tests</p>
+              <h2>Robustness profile</h2>
+            </div>
+          </div>
+          <div class="robustness-layout">
+            <article class="tool-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Accuracy</p>
+                  <h3>Transform performance</h3>
+                </div>
+              </div>
+              <div id="robustnessRows" class="robustness-list"></div>
+            </article>
+
+            <article class="tool-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Field augmentation</p>
+                  <h3>Background stress</h3>
+                </div>
+              </div>
+              <div id="fieldComparison" class="comparison-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="outputs" class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Saved outputs</p>
+              <h2>Model artifacts</h2>
+            </div>
+          </div>
+
+          <div class="outputs-grid">
+            <article class="tool-card matrix-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Confusion matrix</p>
+                  <h3 id="matrixTitle">Test predictions</h3>
+                </div>
+              </div>
+              <div id="matrixView"></div>
+            </article>
+
+            <article class="tool-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Augmentation</p>
+                  <h3>Field background demo</h3>
+                </div>
+              </div>
+              <div id="augmentationDemo"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
