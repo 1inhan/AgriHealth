@@ -1,0 +1,29 @@
+                                                    precision    recall  f1-score   support
+
+                                Apple___Apple_scab       0.94      0.84      0.89       303
+                                 Apple___Black_rot       0.91      0.98      0.94       298
+                          Apple___Cedar_apple_rust       0.98      0.94      0.96       264
+                                   Apple___healthy       0.82      0.94      0.88       301
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot       0.96      0.76      0.85       246
+                       Corn_(maize)___Common_rust_       0.99      0.99      0.99       286
+               Corn_(maize)___Northern_Leaf_Blight       0.79      0.97      0.87       286
+                            Corn_(maize)___healthy       0.99      0.98      0.98       279
+                     Pepper__bell___Bacterial_spot       0.93      0.63      0.75       149
+                            Pepper__bell___healthy       0.87      0.93      0.90       222
+                             Potato___Early_blight       0.91      0.95      0.93       150
+                              Potato___Late_blight       0.92      0.65      0.76       150
+                                  Potato___healthy       1.00      0.48      0.65        23
+                             Tomato_Bacterial_spot       0.82      0.89      0.85       319
+                               Tomato_Early_blight       0.94      0.33      0.49       150
+                                Tomato_Late_blight       0.86      0.76      0.81       286
+                                  Tomato_Leaf_Mold       0.82      0.71      0.76       143
+                         Tomato_Septoria_leaf_spot       0.78      0.82      0.80       266
+       Tomato_Spider_mites_Two_spotted_spider_mite       0.81      0.93      0.87       251
+                               Tomato__Target_Spot       0.81      0.82      0.82       211
+             Tomato__Tomato_YellowLeaf__Curl_Virus       0.79      0.98      0.88       481
+                       Tomato__Tomato_mosaic_virus       0.98      0.82      0.89        56
+                                    Tomato_healthy       0.91      0.98      0.94       239
+
+                                          accuracy                           0.87      5359
+                                         macro avg       0.89      0.83      0.85      5359
+                                      weighted avg       0.88      0.87      0.87      5359

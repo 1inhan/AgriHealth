@@ -1,0 +1,7 @@
+joblib
+matplotlib
+numpy
+pillow
+scikit-image
+scikit-learn
+seaborn
