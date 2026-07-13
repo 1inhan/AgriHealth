@@ -1,0 +1,45 @@
+{
+  "dataset": "/Users/hanlin/Downloads/AgriHealth/data",
+  "model": "forest",
+  "image_count": 4188,
+  "class_counts": {
+    "Blight": 1146,
+    "Common_Rust": 1306,
+    "Gray_Leaf_Spot": 574,
+    "Healthy": 1162
+  },
+  "validation_accuracy": 0.8901273885350318,
+  "test_accuracy": 0.8871224165341812,
+  "class_names": [
+    "Blight",
+    "Common_Rust",
+    "Gray_Leaf_Spot",
+    "Healthy"
+  ],
+  "confusion_matrix": {
+    "Blight": {
+      "Blight": 165,
+      "Common_Rust": 2,
+      "Gray_Leaf_Spot": 0,
+      "Healthy": 5
+    },
+    "Common_Rust": {
+      "Blight": 11,
+      "Common_Rust": 179,
+      "Gray_Leaf_Spot": 1,
+      "Healthy": 5
+    },
+    "Gray_Leaf_Spot": {
+      "Blight": 41,
+      "Common_Rust": 2,
+      "Gray_Leaf_Spot": 40,
+      "Healthy": 3
+    },
+    "Healthy": {
+      "Blight": 1,
+      "Common_Rust": 0,
+      "Gray_Leaf_Spot": 0,
+      "Healthy": 174
+    }
+  }
+}
