@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgriHealth Field Intelligence</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="AgriHealth home">AgriHealth</a>
+      <nav class="nav-line" aria-label="Page navigation">
+        <a href="#readout">Readout</a>
+        <a href="#upload">Upload</a>
+      </nav>
+      <button class="refresh-button" id="refreshButton" type="button" title="Refresh model outputs" aria-label="Refresh model outputs">
+        Refresh
+      </button>
+    </header>
+
+    <main>
+      <section id="top" class="hero-lab" aria-label="AgriHealth description and objective">
+        <div class="hero-copy">
+          <h1>AgriHealth</h1>
+          <p>Corn leaf disease detection</p>
+          <div class="hero-text-block">
+            <span>Description</span>
+            <p>
+              AgriHealth is a local web application for evaluating corn leaf disease classification models,
+              reviewing saved performance outputs, and running a single-image diagnosis workflow.
+            </p>
+          </div>
+          <div class="hero-text-block">
+            <span>Objective</span>
+            <p>
+              The objective is to provide a clear interface for comparing model accuracy, checking robustness
+              under field-like stress conditions, and testing uploaded corn leaf images against the trained model.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="readout" class="metric-stories">
+        <div class="stories-head">
+          <div>
+            <p class="overline">Model readout</p>
+            <h2 id="selectedModelTitle">Loading</h2>
+          </div>
+          <div class="model-strip" id="modelTabs" aria-label="Model selector"></div>
+        </div>
+        <div class="artifact-line">
+          <span>Artifact path</span>
+          <code id="runCommand"></code>
+        </div>
+        <div id="metricGrid" class="story-stack"></div>
+      </section>
+
+      <section id="upload" class="upload-section">
+        <div class="section-rail">
+          <span>04</span>
+          <p>Upload</p>
+        </div>
+        <div class="section-copy">
+          <p class="overline">Single image diagnosis</p>
+          <h2>Drop a leaf into the model.</h2>
+        </div>
+
+        <div class="upload-grid">
+          <section class="upload-console">
+            <div class="artifact-status" id="artifactStatus"></div>
+
+            <label class="dropzone" id="dropzone" for="imageInput">
+              <input id="imageInput" type="file" accept="image/*" />
+              <strong id="dropzoneTitle">Choose or drop image</strong>
+              <span id="dropzoneMeta">JPG, PNG, BMP, or WebP up to 12 MB</span>
+            </label>
+
+            <div class="preview-frame" id="previewFrame">
+              <div class="empty-preview">No image selected</div>
+            </div>
+
+            <div class="control-row">
+              <fieldset>
+                <legend>Orientation vote</legend>
+                <label><input type="radio" name="orientation" value="right_angles" checked /> Right angles</label>
+                <label><input type="radio" name="orientation" value="original" /> Original</label>
+                <label><input type="radio" name="orientation" value="right_angles_and_flip" /> Flip</label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Leaf prep</legend>
+                <label><input type="radio" name="leafPreprocess" value="none" checked /> None</label>
+                <label><input type="radio" name="leafPreprocess" value="crop" /> Crop</label>
+                <label><input type="radio" name="leafPreprocess" value="mask" /> Mask</label>
+              </fieldset>
+            </div>
+
+            <button class="predict-button" id="predictButton" type="button">Run prediction</button>
+          </section>
+
+          <section class="result-console" id="predictionResult">
+            <div class="empty-state">
+              <p class="overline">Prediction</p>
+              <h3>Awaiting image</h3>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
